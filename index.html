@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Đình Trang — Logistics, Cross-Border E-Commerce & AI Builder Portfolio</title>
+<style>
+  :root {
+    --navy: #0f2942; --blue: #2563eb; --teal: #0d9488; --amber: #f59e0b;
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #fff; padding: 56px 24px 48px;
+  }
+  .hero-in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
+  .hero-left { max-width: 680px; }
+  .tag-pill { display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: #fde68a; margin-bottom: 14px; }
+  .hero h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 10px; }
+  .hero p { font-size: 1.02rem; color: #e2e8f0; margin-bottom: 20px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: 0.16s; cursor: pointer; border: none; }
+  .btn-amber { background: var(--amber); color: #0f172a; } .btn-amber:hover { background: #fbbf24; }
+  .btn-glass { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); } .btn-glass:hover { background: rgba(255,255,255,0.26); }
+
+  .stat-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 20px 24px; min-width: 250px; backdrop-filter: blur(6px); }
+  .stat-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 0.9rem; }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row strong { color: #fde68a; font-size: 1.05rem; }
+
+  .container { max-width: 1120px; margin: 32px auto; padding: 0 20px 64px; }
+  .sec-title { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .sec-sub { font-size: 0.85rem; font-weight: 600; color: var(--teal); background: #ccfbf1; padding: 4px 12px; border-radius: 999px; }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 36px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); }
+  .skill-card h3 { font-size: 0.96rem; color: var(--blue); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: #f1f5f9; color: var(--navy); font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+
+  /* Featured & Auto Projects */
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; margin-bottom: 36px; }
+  .proj-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04); transition: transform 0.16s, border-color 0.16s;
+  }
+  .proj-card:hover { transform: translateY(-3px); border-color: #93c5fd; }
+  .proj-card.featured { border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .proj-title { font-size: 1.06rem; font-weight: 800; color: var(--navy); word-break: break-word; }
+  .proj-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #dbeafe; color: var(--blue); white-space: nowrap; }
+  .proj-desc { font-size: 0.89rem; color: var(--muted); margin-bottom: 14px; }
+  .proj-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .proj-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm { padding: 7px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+  .btn-live { background: var(--blue); color: #fff; } .btn-live:hover { background: #1d4ed8; }
+  .btn-code { background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1; } .btn-code:hover { border-color: var(--navy); }
+
+  .search-bar { width: 100%; max-width: 380px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 0.9rem; margin-bottom: 16px; }
+  footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); background: #fff; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-left">
+      <span class="tag-pill">Logistics & SCM • Cross-Border E-Commerce • AI Builder</span>
+      <h1>Đình Trang</h1>
+      <p>Sinh viên năm 3 chuyên ngành <strong>Logistics & Quản lý Chuỗi cung ứng</strong>. Đam mê ứng dụng <strong>AI & công nghệ web</strong> để xây dựng các công cụ tự động hóa nghiệp vụ Xuất Nhập Khẩu, tối ưu chuỗi cung ứng và vận hành <strong>Thương mại điện tử Xuyên biên giới (Amazon FBA / TikTok Shop US)</strong>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/" target="_blank">Mở Bộ 15 Công Cụ Logistics & Amazon ↗</a>
+        <a class="btn btn-glass" href="https://github.com/dinhtrang1994" target="_blank">GitHub Profile (@dinhtrang1994)</a>
+      </div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-row"><span>Dự án công khai trên GitHub</span><strong id="st_repos">...</strong></div>
+      <div class="stat-row"><span>Công cụ Web đang chạy Live</span><strong>17+ Tools</strong></div>
+      <div class="stat-row"><span>Chuyên ngành</span><strong>Logistics & SCM</strong></div>
+      <div class="stat-row"><span>Cập nhật dự án</span><strong>Tự động 100%</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <!-- Skills -->
+  <div class="sec-title">Năng Lực Chuyên Môn & Công Cụ</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Xuất Nhập Khẩu & Logistics</h3>
+      <div class="chips"><span class="chip">Incoterms 2020</span><span class="chip">UCP 600 / L/C</span><span class="chip">FOB → CIF → TCO</span><span class="chip">CBM & Container</span><span class="chip">Chứng từ XNK & C/O</span></div>
+    </div>
+    <div class="skill-card">
+      <h3>Chuỗi Cung Ứng & Thu Mua</h3>
+      <div class="chips"><span class="chip">EOQ • ROP • Safety Stock</span><span class="chip">OTIF & KPI NCC</span><span class="chip">Quản trị rủi ro CCU</span><span class="chip">Tách lô Sea/Air</span><span class="chip">Supplier Scorecard</span></div>
+    </div>
+    <div class="skill-card">
+      <h3>TMĐT Xuyên Biên Giới</h3>
+      <div class="chips"><span class="chip">Amazon Global Selling</span><span class="chip">FBA / DDP / SIV / NSI</span><span class="chip">Listing SEO & PPC</span><span class="chip">Restock & Cashflow</span><span class="chip">Định giá đa thị trường</span></div>
+    </div>
+    <div class="skill-card">
+      <h3>Công Nghệ & AI Ứng Dụng</h3>
+      <div class="chips"><span class="chip">AI Workflow & Skills</span><span class="chip">HTML / CSS / JS</span><span class="chip">Chart.js & OCR</span><span class="chip">Python Automation</span><span class="chip">Git & GitHub Pages</span></div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <div class="sec-title">Sản Phẩm Chủ Lực Đang Vận Hành <span class="sec-sub">Live trên GitHub Pages</span></div>
+  <div class="proj-grid">
+    <div class="proj-card featured">
+      <div>
+        <div class="proj-top"><div class="proj-title">Logistics & Cross-Border Pro Toolkit</div><span class="proj-badge">9 Công cụ</span></div>
+        <div class="proj-desc">Tính CBM xếp container, giải phương trình bảo hiểm 110% CIF → TCO, EOQ/ROP, Checklist chứng từ XNK/FBA, Chấm điểm NCC Radar, tích hợp đọc file PDF/Excel/Word & Ảnh chụp OCR.</div>
+      </div>
+      <div class="proj-links">
+        <a class="btn-sm btn-live" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/" target="_blank">Mở ứng dụng ↗</a>
+        <a class="btn-sm btn-code" href="https://github.com/dinhtrang1994/logistics-scm-toolkit" target="_blank">Mã nguồn</a>
+      </div>
+    </div>
+    <div class="proj-card featured">
+      <div>
+        <div class="proj-top"><div class="proj-title">Amazon VN & Global Seller Studio</div><span class="proj-badge">6 Công cụ</span></div>
+        <div class="proj-desc">Xây dựng chuẩn sell.amazon.vn & sell.amazon.com/global-selling: Biểu phí, Checklist SIV, Ưu đãi NSI, Định giá đa thị trường BIL/ACCS/VAT, Listing SEO & Tối ưu PPC (Helium 10 Style).</div>
+      </div>
+      <div class="proj-links">
+        <a class="btn-sm btn-live" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/amazon_vn_studio.html" target="_blank">Mở ứng dụng ↗</a>
+        <a class="btn-sm btn-code" href="https://github.com/dinhtrang1994/logistics-scm-toolkit" target="_blank">Mã nguồn</a>
+      </div>
+    </div>
+    <div class="proj-card featured">
+      <div>
+        <div class="proj-top"><div class="proj-title">Dashboard Ôn Thi & Phòng Lab 15 Đề</div><span class="proj-badge">3 Môn • 15 Đề</span></div>
+        <div class="proj-desc">Hệ thống học tương tác 3 môn XNK, CCU, Thu mua gồm 18 Infographic 300 DPI, 36 Flashcards, bảng giải mã từ đồng nghĩa và Phòng Lab 15 đề chấm điểm tự động thang 10.</div>
+      </div>
+      <div class="proj-links">
+        <a class="btn-sm btn-live" href="https://dinhtrang1994.github.io/dashboard-on-thi-logistics/" target="_blank">Dashboard ↗</a>
+        <a class="btn-sm btn-live" style="background:var(--teal)" href="https://dinhtrang1994.github.io/dashboard-on-thi-logistics/lab_ccu.html" target="_blank">Phòng Lab 15 Đề ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-Synced GitHub Projects -->
+  <div class="sec-title">
+    Tất Cả Dự Án Trên GitHub
+    <span class="sec-sub">Tự động cập nhật qua GitHub API</span>
+  </div>
+  <input class="search-bar" id="repoSearch" type="text" placeholder="Tìm nhanh dự án theo tên hoặc mô tả..." oninput="renderRepos()" />
+  <div class="proj-grid" id="autoRepos">
+    <div class="proj-card"><div class="proj-desc">Đang tải danh sách dự án mới nhất từ GitHub @dinhtrang1994...</div></div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Đình Trang • Tự động đồng bộ dự án mới từ <strong>github.com/dinhtrang1994</strong> qua GitHub API
+</footer>
+
+<script>
+const USERNAME = "dinhtrang1994";
+let allRepos = [];
+
+async function loadGitHubRepos() {
+  try {
+    const res = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=30`);
+    const data = await res.json();
+    allRepos = (Array.isArray(data) ? data : []).filter(r => !r.fork && r.name.toLowerCase() !== `${USERNAME}.github.io`);
+    document.getElementById('st_repos').textContent = allRepos.length + " Repos";
+    renderRepos();
+  } catch (e) {
+    document.getElementById('autoRepos').innerHTML = `<div class="proj-card"><div class="proj-desc">Không thể kết nối GitHub API lúc này. Xem trực tiếp tại <a href="https://github.com/${USERNAME}">github.com/${USERNAME}</a>.</div></div>`;
+  }
+}
+
+function renderRepos() {
+  const q = (document.getElementById('repoSearch').value || '').toLowerCase();
+  const list = allRepos.filter(r => !q || r.name.toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q));
+  const box = document.getElementById('autoRepos');
+  if (!list.length) {
+    box.innerHTML = `<div class="proj-card"><div class="proj-desc">Không tìm thấy dự án phù hợp.</div></div>`;
+    return;
+  }
+  box.innerHTML = list.map(r => {
+    const updated = new Date(r.updated_at).toLocaleDateString('vi-VN');
+    const liveUrl = r.has_pages ? `https://${USERNAME}.github.io/${r.name}/` : (r.homepage || '');
+    return `<div class="proj-card">
+      <div>
+        <div class="proj-top">
+          <div class="proj-title">${r.name}</div>
+          <span class="proj-badge">${r.language || 'Web / Docs'}</span>
+        </div>
+        <div class="proj-desc">${r.description || 'Dự án cá nhân chuyên ngành Logistics, Chuỗi cung ứng & Ứng dụng AI.'}</div>
+      </div>
+      <div>
+        <div class="proj-meta"><span>Cập nhật: ${updated}</span>${r.has_pages ? '<span style="color:var(--teal);font-weight:700">● GitHub Pages Live</span>' : ''}</div>
+        <div class="proj-links">
+          ${liveUrl ? `<a class="btn-sm btn-live" href="${liveUrl}" target="_blank">Mở Web Live ↗</a>` : ''}
+          <a class="btn-sm btn-code" href="${r.html_url}" target="_blank">Xem Repo</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+loadGitHubRepos();
+</script>
+</body>
+</html>
