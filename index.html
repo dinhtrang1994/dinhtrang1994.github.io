@@ -3,22 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Đinh Nguyễn Huyền Trang — Logistics, Cross-Border E-Commerce & AI Builder</title>
+<title>Đinh Nguyễn Huyền Trang — International Logistics & Cross-Border E-Commerce</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b1120;
-    --surface: #111827;
-    --surface2: #1e293b;
-    --border: rgba(148, 163, 184, 0.16);
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --blue: #38bdf8;
-    --indigo: #818cf8;
-    --teal: #2dd4bf;
-    --amber: #fbbf24;
-    --green: #4ade80;
+    --navy: #0f2942;
+    --sky: #0284c7;
+    --teal: #0d9488;
+    --bg: #ffffff;
+    --soft: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -27,280 +24,287 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.65;
-    overflow-x: hidden;
   }
 
-  /* Ambient Background Glow */
-  .bg-glow {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 38%),
-      radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.14), transparent 40%),
-      radial-gradient(circle at 50% 85%, rgba(45, 212, 191, 0.09), transparent 45%);
-  }
-
-  /* Sticky Glass Navbar */
+  /* Minimal Light Navbar */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(11, 17, 32, 0.78);
-    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
   .nav-in {
-    max-width: 1160px; margin: 0 auto; padding: 14px 22px;
-    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    max-width: 1100px; margin: 0 auto; padding: 14px 22px;
+    display: flex; justify-content: space-between; align-items: center;
   }
-  .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-  .brand-dot {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, #38bdf8, #818cf8);
-    display: grid; place-items: center; font-size: 0.9rem; font-weight: 800; color: #0f172a;
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.2px; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 8px; background: var(--navy); color: #fff;
+    display: grid; place-items: center; font-size: 0.82rem; font-weight: 800;
   }
-  .nav-links { display: flex; gap: 22px; align-items: center; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color 0.18s; }
-  .nav-links a:hover { color: #fff; }
-  .nav-cta {
-    background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0f172a !important;
-    padding: 8px 16px; border-radius: 999px; font-weight: 800 !important;
-  }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-btn { background: var(--navy); color: #fff !important; padding: 8px 16px; border-radius: 8px; font-weight: 700 !important; }
+  .nav-btn:hover { background: var(--sky) !important; }
 
-  /* Hero */
-  .hero { max-width: 1160px; margin: 0 auto; padding: 72px 22px 54px; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 40px; align-items: center; }
-  .status-pill {
+  /* Minimalist Logistics Hero */
+  .hero-wrap {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .route-bg {
+    position: absolute; right: -40px; top: 10px; width: 520px; opacity: 0.12; pointer-events: none;
+  }
+  .hero {
+    max-width: 1100px; margin: 0 auto; padding: 68px 22px 60px;
+    position: relative; z-index: 1;
+  }
+  .route-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3);
-    color: var(--green); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 18px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+    color: var(--sky); background: #f0f9ff; border: 1px solid #bae6fd;
+    padding: 5px 13px; border-radius: 999px; margin-bottom: 18px;
   }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(74,222,128,0.7); animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,0.7); } 70% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+  .hero h1 { font-size: 2.75rem; font-weight: 800; color: var(--navy); letter-spacing: -0.8px; line-height: 1.16; margin-bottom: 14px; }
+  .hero-desc { max-width: 660px; font-size: 1.03rem; color: var(--muted); margin-bottom: 28px; }
+  .hero-desc strong { color: var(--navy); }
 
-  .hero h1 { font-size: 2.9rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 14px; }
-  .grad-text { background: linear-gradient(135deg, #38bdf8 0%, #a5b4fc 50%, #2dd4bf 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 600px; margin-bottom: 26px; }
-  .hero-sub strong { color: #e2e8f0; }
-
-  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
-    font-weight: 700; font-size: 0.92rem; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: 0.16s;
   }
-  .btn-primary { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #0b1120; box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35); }
-  .btn-outline { background: rgba(255,255,255,0.04); color: #fff; border: 1px solid var(--border); }
-  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+  .btn-navy { background: var(--navy); color: #fff; } .btn-navy:hover { background: var(--sky); }
+  .btn-light { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; } .btn-light:hover { border-color: var(--navy); }
 
-  /* Profile Visual Card */
-  .profile-card {
-    background: linear-gradient(160deg, rgba(30,41,59,0.75), rgba(15,23,42,0.9));
-    border: 1px solid rgba(148,163,184,0.22); border-radius: 24px; padding: 28px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.4); position: relative; overflow: hidden;
+  /* Clean Metrics Strip */
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    padding-top: 26px; border-top: 1px solid var(--border);
   }
-  .profile-card::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, #38bdf8, #818cf8, #2dd4bf);
-  }
-  .avatar-ring {
-    width: 72px; height: 72px; border-radius: 20px; margin-bottom: 16px;
-    background: linear-gradient(135deg, #38bdf8, #6366f1);
-    display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; color: #0b1120;
-    box-shadow: 0 10px 25px rgba(99,102,241,0.35);
-  }
-  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-  .metric { background: rgba(11,17,32,0.65); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
-  .metric-val { font-size: 1.35rem; font-weight: 800; color: var(--blue); }
-  .metric-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .m-val { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+  .m-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
 
   /* Sections */
-  .section { max-width: 1160px; margin: 0 auto; padding: 34px 22px; }
-  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-  .sec-kicker { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--blue); margin-bottom: 4px; }
-  .sec-head h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.4px; }
+  .section { max-width: 1100px; margin: 0 auto; padding: 54px 22px; }
+  .section.alt { background: var(--soft); max-width: 100%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .section.alt > .inner { max-width: 1100px; margin: 0 auto; }
+  .kicker { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; color: var(--sky); margin-bottom: 6px; }
+  h2 { font-size: 1.6rem; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; margin-bottom: 26px; }
 
   /* Skills */
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-  .skill-card {
-    background: rgba(17, 24, 39, 0.7); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
-    transition: border-color 0.2s, transform 0.2s;
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .skill-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    transition: border-color 0.16s, box-shadow 0.16s;
   }
-  .skill-card:hover { border-color: rgba(56,189,248,0.4); transform: translateY(-3px); }
-  .skill-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: #fff; display: flex; align-items: center; gap: 8px; }
-  .dot-c { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-  .chip { background: rgba(148,163,184,0.1); border: 1px solid rgba(148,163,184,0.16); color: #cbd5e1; font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+  .skill-box:hover { border-color: #7dd3fc; box-shadow: 0 8px 24px rgba(15, 41, 66, 0.06); }
+  .skill-ico { width: 36px; height: 36px; border-radius: 9px; background: #f0f9ff; color: var(--sky); display: grid; place-items: center; margin-bottom: 12px; }
+  .skill-box h3 { font-size: 0.96rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+  .skill-list { list-style: none; font-size: 0.85rem; color: var(--muted); }
+  .skill-list li { padding: 3px 0; }
+  .skill-list li::before { content: "— "; color: var(--sky); font-weight: 700; }
 
-  /* Featured Projects */
-  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+  /* Featured Products */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .feat-card {
-    background: linear-gradient(180deg, rgba(30,41,59,0.65), rgba(17,24,39,0.85));
-    border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px;
     display: flex; flex-direction: column; justify-content: space-between;
-    position: relative; overflow: hidden; transition: all 0.22s;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
   }
-  .feat-card:hover { transform: translateY(-4px); border-color: rgba(56,189,248,0.5); box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
-  .feat-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
-  .feat-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
-  .feat-card h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
-  .feat-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
-  .card-btns { display: flex; gap: 9px; flex-wrap: wrap; }
-  .btn-sm { padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: 0.16s; }
-  .btn-live { background: #38bdf8; color: #0b1120; } .btn-live:hover { background: #7dd3fc; }
-  .btn-teal { background: #2dd4bf; color: #0b1120; } .btn-teal:hover { background: #5eead4; }
-  .btn-gh { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border); } .btn-gh:hover { background: rgba(255,255,255,0.12); }
+  .feat-card:hover { transform: translateY(-3px); border-color: #7dd3fc; box-shadow: 0 14px 32px rgba(15, 41, 66, 0.08); }
+  .feat-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; color: var(--teal); background: #f0fdfa; border: 1px solid #99f6e4; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .feat-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .feat-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+  .link-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-sm { padding: 8px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: 0.15s; }
+  .btn-sky { background: var(--sky); color: #fff; } .btn-sky:hover { background: var(--navy); }
+  .btn-ghost { background: var(--soft); color: var(--navy); border: 1px solid var(--border); } .btn-ghost:hover { border-color: var(--navy); }
 
-  /* Auto-Sync Toolbar */
+  /* Auto-Synced GitHub Repos */
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
-  .search-in {
-    background: rgba(17,24,39,0.85); border: 1px solid var(--border); color: #fff;
-    padding: 9px 14px; border-radius: 10px; font-size: 0.9rem; width: 100%; max-width: 340px;
-  }
-  .search-in:focus { outline: none; border-color: var(--blue); }
-  .flt-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
-  .flt-btn.active { background: var(--blue); color: #0b1120; border-color: var(--blue); }
+  .search-in { padding: 9px 14px; border-radius: 9px; border: 1.5px solid var(--border); font-size: 0.88rem; width: 100%; max-width: 320px; }
+  .search-in:focus { outline: none; border-color: var(--sky); }
+  .flt { background: #fff; border: 1.5px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .flt.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
   .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
   .repo-card {
-    background: rgba(17,24,39,0.72); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
-    display: flex; flex-direction: column; justify-content: space-between; transition: 0.18s;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+    display: flex; flex-direction: column; justify-content: space-between; transition: 0.16s;
   }
-  .repo-card:hover { border-color: rgba(129,140,248,0.45); transform: translateY(-2px); }
-  .repo-name { font-size: 1.02rem; font-weight: 800; color: #fff; word-break: break-word; }
-  .repo-meta { font-size: 0.78rem; color: var(--muted); margin: 10px 0 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .repo-card:hover { border-color: #93c5fd; box-shadow: 0 6px 18px rgba(15,41,66,0.05); }
+  .repo-name { font-size: 0.98rem; font-weight: 800; color: var(--navy); word-break: break-word; }
+  .repo-meta { font-size: 0.77rem; color: var(--muted); margin: 10px 0 14px; display: flex; gap: 12px; flex-wrap: wrap; }
 
-  footer { text-align: center; padding: 34px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; margin-top: 32px; }
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 44px; }
-    .hero h1 { font-size: 2.15rem; }
-    .nav-links a:not(.nav-cta) { display: none; }
+  footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; background: var(--soft); }
+
+  @media (max-width: 900px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .feat-grid { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links a:not(.nav-btn) { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="bg-glow"></div>
 
 <nav>
   <div class="nav-in">
-    <a class="brand" href="#"><span class="brand-dot">HT</span> Huyền Trang</a>
+    <a class="brand" href="#"><span class="brand-mark">HT</span> Đinh Nguyễn Huyền Trang</a>
     <div class="nav-links">
-      <a href="#skills">Năng lực</a>
-      <a href="#featured">Sản phẩm nổi bật</a>
+      <a href="#skills">Chuyên môn</a>
+      <a href="#featured">Sản phẩm</a>
       <a href="#repos">Dự án GitHub</a>
-      <a class="nav-cta" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/" target="_blank">Mở 15 Tools ↗</a>
+      <a class="nav-btn" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/" target="_blank">Bộ 15 Tools ↗</a>
     </div>
   </div>
 </nav>
 
-<section class="hero">
-  <div>
-    <div class="status-pill"><span class="pulse"></span> Sẵn sàng Thực tập & Hợp tác Logistics / Cross-Border</div>
-    <h1>Xin chào, mình là<br><span class="grad-text">Đinh Nguyễn Huyền Trang</span></h1>
-    <p class="hero-sub">
-      Sinh viên năm 3 chuyên ngành <strong>Logistics & Quản lý Chuỗi cung ứng</strong>. Tập trung kết hợp nghiệp vụ <strong>Xuất Nhập Khẩu</strong>, <strong>Thương mại điện tử Xuyên biên giới (Amazon FBA / TikTok Shop US)</strong> với sức mạnh của <strong>AI & Web Automation</strong> để xây dựng các công cụ làm việc thực chiến.
-    </p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/" target="_blank">Trải nghiệm 15 Công Cụ Live ↗</a>
-      <a class="btn btn-outline" href="https://github.com/dinhtrang1994" target="_blank">GitHub @dinhtrang1994</a>
-    </div>
-  </div>
+<div class="hero-wrap">
+  <!-- Subtle International Shipping Route Vector Art -->
+  <svg class="route-bg" viewBox="0 0 600 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 280 C 160 120, 320 310, 560 70" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <path d="M60 60 C 220 220, 380 40, 580 240" stroke="#0f2942" stroke-width="1.8" stroke-dasharray="5 6"/>
+    <circle cx="20" cy="280" r="6" fill="#0284c7"/><circle cx="300" cy="195" r="5" fill="#0d9488"/><circle cx="560" cy="70" r="7" fill="#0f2942"/>
+    <rect x="410" y="130" width="90" height="44" rx="4" stroke="#0f2942" stroke-width="2"/>
+    <line x1="432" y1="130" x2="432" y2="174" stroke="#0f2942" stroke-width="1.5"/>
+    <line x1="455" y1="130" x2="455" y2="174" stroke="#0f2942" stroke-width="1.5"/>
+    <line x1="478" y1="130" x2="478" y2="174" stroke="#0f2942" stroke-width="1.5"/>
+  </svg>
 
-  <div class="profile-card">
-    <div class="avatar-ring">HT</div>
-    <div style="font-size:1.15rem;font-weight:800">Đinh Nguyễn Huyền Trang</div>
-    <div style="font-size:0.86rem;color:var(--muted);margin-top:2px">Logistics & SCM • Cross-Border E-Commerce • AI Builder</div>
-    <div class="metric-grid">
-      <div class="metric"><div class="metric-val" id="st_repos">...</div><div class="metric-lbl">Dự án GitHub công khai</div></div>
-      <div class="metric"><div class="metric-val" style="color:var(--teal)">17+</div><div class="metric-lbl">Công cụ Web Live</div></div>
-      <div class="metric"><div class="metric-val" style="color:var(--amber)">15 Đề</div><div class="metric-lbl">Phòng Lab tự chấm</div></div>
-      <div class="metric"><div class="metric-val" style="color:var(--green)">Auto</div><div class="metric-lbl">Đồng bộ dự án mới</div></div>
+  <section class="hero">
+    <div class="route-badge">SGN ⇄ LAX ⇄ RTM &nbsp;•&nbsp; International Logistics & Cross-Border E-Commerce</div>
+    <h1>Đinh Nguyễn Huyền Trang</h1>
+    <p class="hero-desc">
+      Sinh viên năm 3 chuyên ngành <strong>Logistics & Quản lý Chuỗi cung ứng</strong>. Định hướng phát triển trong lĩnh vực <strong>Xuất Nhập Khẩu, Thương mại điện tử Xuyên biên giới (Amazon FBA / TikTok Shop US)</strong> và ứng dụng <strong>AI</strong> để xây dựng các công cụ tối ưu vận hành thực tế.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-navy" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/" target="_blank">Mở Bộ 15 Công Cụ Logistics & Amazon ↗</a>
+      <a class="btn btn-light" href="https://github.com/dinhtrang1994" target="_blank">GitHub @dinhtrang1994</a>
     </div>
-  </div>
-</section>
+
+    <div class="metrics">
+      <div><div class="m-val" id="st_repos">...</div><div class="m-lbl">Dự án công khai (GitHub)</div></div>
+      <div><div class="m-val">17+ Tools</div><div class="m-lbl">Công cụ Web đang chạy Live</div></div>
+      <div><div class="m-val">15 Đề</div><div class="m-lbl">Phòng Lab thực hành tự chấm</div></div>
+      <div><div class="m-val">100% Auto</div><div class="m-lbl">Tự đồng bộ dự án mới</div></div>
+    </div>
+  </section>
+</div>
 
 <section class="section" id="skills">
-  <div class="sec-head">
-    <div><div class="sec-kicker">Core Competencies</div><h2>Năng Lực Chuyên Môn & Công Nghệ</h2></div>
-  </div>
+  <div class="kicker">Core Competencies</div>
+  <h2>Năng Lực Chuyên Môn & Công Cụ</h2>
   <div class="skills-grid">
-    <div class="skill-card">
-      <h3><span class="dot-c" style="background:var(--blue)"></span> Xuất Nhập Khẩu & Logistics</h3>
-      <div class="chips"><span class="chip">Incoterms 2020</span><span class="chip">UCP 600 / L/C</span><span class="chip">FOB → CIF → TCO</span><span class="chip">CBM & Container</span><span class="chip">Chứng từ XNK & C/O</span></div>
+    <div class="skill-box">
+      <div class="skill-ico"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M4 16l2-8h12l2 8M9 8V4h6v4"/></svg></div>
+      <h3>Xuất Nhập Khẩu</h3>
+      <ul class="skill-list">
+        <li>Incoterms 2020 & UCP 600</li>
+        <li>Tính giá FOB → CIF → TCO</li>
+        <li>CBM & Tối ưu Container</li>
+        <li>Rà soát Invoice, B/L, C/O</li>
+      </ul>
     </div>
-    <div class="skill-card">
-      <h3><span class="dot-c" style="background:var(--teal)"></span> Chuỗi Cung Ứng & Thu Mua</h3>
-      <div class="chips"><span class="chip">EOQ • ROP • Safety Stock</span><span class="chip">OTIF & KPI NCC</span><span class="chip">Quản trị rủi ro CCU</span><span class="chip">Tách lô Sea / Air</span><span class="chip">Supplier Scorecard</span></div>
+    <div class="skill-box">
+      <div class="skill-ico"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 4 5-6"/></svg></div>
+      <h3>Chuỗi Cung Ứng</h3>
+      <ul class="skill-list">
+        <li>Tối ưu tồn kho EOQ & ROP</li>
+        <li>Đánh giá NCC (OTIF, Radar)</li>
+        <li>Quản trị rủi ro & Tách lô Air/Sea</li>
+        <li>Kiểm soát tồn kho ERP/WMS</li>
+      </ul>
     </div>
-    <div class="skill-card">
-      <h3><span class="dot-c" style="background:var(--amber)"></span> TMĐT Xuyên Biên Giới</h3>
-      <div class="chips"><span class="chip">Amazon Global Selling</span><span class="chip">FBA • DDP • SIV • NSI</span><span class="chip">Listing SEO & PPC</span><span class="chip">Restock & Cashflow</span><span class="chip">Đa thị trường BIL/VAT</span></div>
+    <div class="skill-box">
+      <div class="skill-ico"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+      <h3>Cross-Border E-Com</h3>
+      <ul class="skill-list">
+        <li>Amazon Global Selling (FBA/DDP)</li>
+        <li>Hồ sơ SIV & Ưu đãi NSI</li>
+        <li>Định giá đa thị trường BIL/VAT</li>
+        <li>Listing SEO & Quảng cáo PPC</li>
+      </ul>
     </div>
-    <div class="skill-card">
-      <h3><span class="dot-c" style="background:var(--indigo)"></span> AI Builder & Tự Động Hóa</h3>
-      <div class="chips"><span class="chip">AI Agent & Skills</span><span class="chip">HTML / CSS / JS</span><span class="chip">Chart.js & OCR</span><span class="chip">Python Automation</span><span class="chip">Git & GitHub Pages</span></div>
+    <div class="skill-box">
+      <div class="skill-ico"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></div>
+      <h3>AI & Tự Động Hóa</h3>
+      <ul class="skill-list">
+        <li>AI Workflow & Custom Skills</li>
+        <li>HTML / CSS / JS & Chart.js</li>
+        <li>Đọc chứng từ PDF/Excel/OCR</li>
+        <li>Git & GitHub Pages</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="section" id="featured">
-  <div class="sec-head">
-    <div><div class="sec-kicker">Featured Showcase</div><h2>Sản Phẩm Chủ Lực Đang Vận Hành</h2></div>
-  </div>
-  <div class="feat-grid">
-    <div class="feat-card">
-      <div class="feat-bar" style="background:linear-gradient(90deg,#38bdf8,#2dd4bf)"></div>
-      <div>
-        <span class="feat-tag" style="background:rgba(56,189,248,0.15);color:var(--blue)">9 Công cụ • OCR & PDF/Excel</span>
-        <h3>Logistics & Cross-Border Pro Toolkit</h3>
-        <p>Tính CBM xếp container, giải phương trình bảo hiểm 110% CIF → TCO, EOQ/ROP, Checklist chứng từ XNK/FBA, Chấm điểm NCC Radar — hỗ trợ tải file PDF/Excel/Word & ảnh chụp OCR tự điền.</p>
+<section class="section alt" id="featured">
+  <div class="inner">
+    <div class="kicker">Featured Products</div>
+    <h2>Sản Phẩm Chủ Lực Đang Vận Hành</h2>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div>
+          <span class="feat-tag">9 Module • PDF / Excel / OCR</span>
+          <h3>Logistics & Cross-Border Pro Toolkit</h3>
+          <p>Tính CBM container, giải phương trình bảo hiểm 110% CIF → TCO, EOQ/ROP, Checklist chứng từ XNK/FBA, Chấm điểm NCC Radar — hỗ trợ tải file PDF/Excel/Word & ảnh chụp OCR tự điền số liệu.</p>
+        </div>
+        <div class="link-row">
+          <a class="btn-sm btn-sky" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/" target="_blank">Mở ứng dụng ↗</a>
+          <a class="btn-sm btn-ghost" href="https://github.com/dinhtrang1994/logistics-scm-toolkit" target="_blank">Mã nguồn</a>
+        </div>
       </div>
-      <div class="card-btns">
-        <a class="btn-sm btn-live" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/" target="_blank">Mở ứng dụng ↗</a>
-        <a class="btn-sm btn-gh" href="https://github.com/dinhtrang1994/logistics-scm-toolkit" target="_blank">GitHub</a>
-      </div>
-    </div>
 
-    <div class="feat-card">
-      <div class="feat-bar" style="background:linear-gradient(90deg,#fbbf24,#f97316)"></div>
-      <div>
-        <span class="feat-tag" style="background:rgba(251,191,36,0.15);color:var(--amber)">6 Công cụ • Amazon & Helium 10</span>
-        <h3>Amazon VN & Global Seller Studio</h3>
-        <p>Chuẩn hóa theo sell.amazon.vn & sell.amazon.com/global-selling: Biểu phí, Checklist SIV, Ưu đãi NSI, Định giá đa thị trường BIL/ACCS/VAT, Lọc từ khóa Listing SEO & Tối ưu Bid PPC.</p>
+      <div class="feat-card">
+        <div>
+          <span class="feat-tag">6 Module • Amazon & Helium 10</span>
+          <h3>Amazon VN & Global Seller Studio</h3>
+          <p>Chuẩn hóa từ sell.amazon.vn & sell.amazon.com/global-selling: Biểu phí, Checklist SIV, Ưu đãi NSI, Định giá đa thị trường BIL/ACCS/VAT, Lọc từ khóa Listing SEO & Tối ưu Bid PPC.</p>
+        </div>
+        <div class="link-row">
+          <a class="btn-sm btn-sky" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/amazon_vn_studio.html" target="_blank">Mở Studio ↗</a>
+          <a class="btn-sm btn-ghost" href="https://github.com/dinhtrang1994/logistics-scm-toolkit" target="_blank">Mã nguồn</a>
+        </div>
       </div>
-      <div class="card-btns">
-        <a class="btn-sm btn-live" style="background:var(--amber)" href="https://dinhtrang1994.github.io/logistics-scm-toolkit/amazon_vn_studio.html" target="_blank">Mở Studio ↗</a>
-        <a class="btn-sm btn-gh" href="https://github.com/dinhtrang1994/logistics-scm-toolkit" target="_blank">GitHub</a>
-      </div>
-    </div>
 
-    <div class="feat-card">
-      <div class="feat-bar" style="background:linear-gradient(90deg,#818cf8,#c084fc)"></div>
-      <div>
-        <span class="feat-tag" style="background:rgba(129,140,248,0.15);color:var(--indigo)">3 Môn • 15 Đề Tự Chấm</span>
-        <h3>Dashboard Ôn Thi & Phòng Lab 15 Đề</h3>
-        <p>Hệ thống học tương tác 3 môn XNK, CCU, Thu mua với 18 Infographic 300 DPI, 36 Flashcards, bảng giải mã 49 nhóm từ đồng nghĩa và Phòng Lab 15 đề chấm điểm tự động thang 10.</p>
-      </div>
-      <div class="card-btns">
-        <a class="btn-sm btn-live" href="https://dinhtrang1994.github.io/dashboard-on-thi-logistics/" target="_blank">Dashboard ↗</a>
-        <a class="btn-sm btn-teal" href="https://dinhtrang1994.github.io/dashboard-on-thi-logistics/lab_ccu.html" target="_blank">Phòng Lab 15 Đề ↗</a>
+      <div class="feat-card">
+        <div>
+          <span class="feat-tag">3 Môn • 15 Đề Tự Chấm</span>
+          <h3>Dashboard Ôn Thi & Phòng Lab 15 Đề</h3>
+          <p>Hệ thống học tương tác 3 môn XNK, CCU, Thu mua với 18 Infographic 300 DPI, 36 Flashcards, bảng giải mã 49 nhóm từ đồng nghĩa và Phòng Lab 15 đề chấm điểm tự động thang 10.</p>
+        </div>
+        <div class="link-row">
+          <a class="btn-sm btn-sky" href="https://dinhtrang1994.github.io/dashboard-on-thi-logistics/" target="_blank">Dashboard ↗</a>
+          <a class="btn-sm btn-ghost" href="https://dinhtrang1994.github.io/dashboard-on-thi-logistics/lab_ccu.html" target="_blank">Phòng Lab 15 Đề ↗</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section" id="repos">
-  <div class="sec-head">
-    <div><div class="sec-kicker">Auto-Synced via GitHub API</div><h2>Tất Cả Dự Án Trên GitHub</h2></div>
-  </div>
+  <div class="kicker">Auto-Synced via GitHub API</div>
+  <h2>Tất Cả Dự Án Trên GitHub</h2>
   <div class="toolbar">
     <input class="search-in" id="repoSearch" type="text" placeholder="Tìm nhanh dự án..." oninput="renderRepos()" />
-    <button class="flt-btn active" id="flt-all" onclick="setFlt('all')">Tất cả</button>
-    <button class="flt-btn" id="flt-live" onclick="setFlt('live')">Chỉ dự án có Web Live</button>
+    <button class="flt active" id="flt-all" onclick="setFlt('all')">Tất cả</button>
+    <button class="flt" id="flt-live" onclick="setFlt('live')">Chỉ dự án có Web Live</button>
   </div>
   <div class="repo-grid" id="autoRepos">
-    <div class="repo-card"><div style="color:var(--muted)">Đang đồng bộ danh sách dự án mới nhất từ GitHub...</div></div>
+    <div class="repo-card"><div style="color:var(--muted)">Đang tải danh sách dự án mới nhất từ GitHub...</div></div>
   </div>
 </section>
 
 <footer>
-  © 2026 <strong>Đinh Nguyễn Huyền Trang</strong> • Portfolio tự động đồng bộ dự án mới từ <strong>github.com/dinhtrang1994</strong>
+  © 2026 <strong>Đinh Nguyễn Huyền Trang</strong> • International Logistics & Cross-Border E-Commerce Portfolio • Tự động đồng bộ từ <strong>github.com/dinhtrang1994</strong>
 </footer>
 
 <script>
@@ -319,10 +323,10 @@ async function loadGitHubRepos() {
     const res = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=30`);
     const data = await res.json();
     allRepos = (Array.isArray(data) ? data : []).filter(r => !r.fork && r.name.toLowerCase() !== `${USERNAME}.github.io`);
-    document.getElementById('st_repos').textContent = allRepos.length;
+    document.getElementById('st_repos').textContent = allRepos.length + " Repos";
     renderRepos();
   } catch (e) {
-    document.getElementById('autoRepos').innerHTML = `<div class="repo-card"><div style="color:var(--muted)">Xem trực tiếp tại <a style="color:var(--blue)" href="https://github.com/${USERNAME}">github.com/${USERNAME}</a></div></div>`;
+    document.getElementById('autoRepos').innerHTML = `<div class="repo-card"><div style="color:var(--muted)">Xem trực tiếp tại <a href="https://github.com/${USERNAME}">github.com/${USERNAME}</a></div></div>`;
   }
 }
 
@@ -341,17 +345,17 @@ function renderRepos() {
     return `<div class="repo-card">
       <div>
         <div class="repo-name">${r.name}</div>
-        <div style="font-size:0.86rem;color:var(--muted);margin-top:6px">${r.description || 'Dự án cá nhân chuyên ngành Logistics, Chuỗi cung ứng & Ứng dụng AI.'}</div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-top:6px">${r.description || 'Dự án cá nhân chuyên ngành Logistics, Chuỗi cung ứng & Ứng dụng AI.'}</div>
       </div>
       <div>
         <div class="repo-meta">
           <span>${r.language || 'HTML / Web'}</span>
           <span>Cập nhật: ${updated}</span>
-          ${r.has_pages ? '<span style="color:var(--green);font-weight:700">● Live</span>' : ''}
+          ${r.has_pages ? '<span style="color:var(--teal);font-weight:700">● Live</span>' : ''}
         </div>
-        <div class="card-btns">
-          ${liveUrl ? `<a class="btn-sm btn-live" href="${liveUrl}" target="_blank">Mở Web Live ↗</a>` : ''}
-          <a class="btn-sm btn-gh" href="${r.html_url}" target="_blank">Xem Repo</a>
+        <div class="link-row">
+          ${liveUrl ? `<a class="btn-sm btn-sky" href="${liveUrl}" target="_blank">Mở Web Live ↗</a>` : ''}
+          <a class="btn-sm btn-ghost" href="${r.html_url}" target="_blank">Xem Repo</a>
         </div>
       </div>
     </div>`;
