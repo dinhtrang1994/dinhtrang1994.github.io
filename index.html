@@ -38,9 +38,16 @@
     display: flex; justify-content: space-between; align-items: center;
   }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.2px; }
-  .brand-mark {
-    width: 32px; height: 32px; border-radius: 8px; background: var(--navy); color: #fff;
-    display: grid; place-items: center; font-size: 0.82rem; font-weight: 800;
+  .brand-avatar {
+    width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--sky);
+  }
+  .hero-header { display: flex; align-items: center; gap: 24px; margin-bottom: 18px; flex-wrap: wrap; }
+  .hero-avatar {
+    width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+    border: 4px solid #ffffff;
+    box-shadow: 0 10px 28px rgba(15, 41, 66, 0.16), 0 0 0 2px #bae6fd;
+    flex-shrink: 0;
   }
   .nav-links { display: flex; gap: 26px; align-items: center; }
   .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color 0.15s; }
@@ -160,7 +167,7 @@
 
 <nav>
   <div class="nav-in">
-    <a class="brand" href="#"><span class="brand-mark">HT</span> Đinh Nguyễn Huyền Trang</a>
+    <a class="brand" href="#"><img class="brand-avatar" src="avatar.jpg" alt="Đinh Nguyễn Huyền Trang" /> Đinh Nguyễn Huyền Trang</a>
     <div class="nav-links">
       <a href="#skills">Chuyên môn</a>
       <a href="#featured">Sản phẩm</a>
@@ -212,8 +219,13 @@
   </svg>
 
   <section class="hero">
-    <div class="route-badge">SGN ⇄ LAX ⇄ RTM &nbsp;•&nbsp; International Logistics & Cross-Border E-Commerce</div>
-    <h1>Đinh Nguyễn Huyền Trang</h1>
+    <div class="hero-header">
+      <img class="hero-avatar" src="avatar.jpg" alt="Đinh Nguyễn Huyền Trang" />
+      <div>
+        <div class="route-badge" style="margin-bottom:10px">SGN ⇄ LAX ⇄ RTM &nbsp;•&nbsp; International Logistics & Cross-Border E-Commerce</div>
+        <h1 style="margin-bottom:0">Đinh Nguyễn Huyền Trang</h1>
+      </div>
+    </div>
     <p class="hero-desc">
       Sinh viên năm 3 chuyên ngành <strong>Logistics & Quản lý Chuỗi cung ứng</strong>. Định hướng phát triển trong lĩnh vực <strong>Xuất Nhập Khẩu, Thương mại điện tử Xuyên biên giới (Amazon FBA / TikTok Shop US)</strong> và ứng dụng <strong>AI</strong> để xây dựng các công cụ tối ưu vận hành thực tế.
     </p>
